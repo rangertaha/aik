@@ -1,5 +1,5 @@
 sphinx>=8,<9
-sphinx-book-theme>=1.1,<2
+sphinx-book-theme>=1.4.0,<2
 myst-parser>=4,<5
 sphinxcontrib-mermaid>=1,<2
 sphinx-copybutton>=0.5,<1
