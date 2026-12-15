@@ -4,6 +4,7 @@
 
 ```text
 aik/
+├── Makefile              development tasks (`make` lists them)
 ├── Cargo.toml            workspace + `aik` binary package
 ├── src/main.rs           CLI
 ├── tests/
@@ -22,17 +23,24 @@ aik/
 └── .github/              CI and Dependabot
 ```
 
-## Checks
+## Make targets
 
-Run these before pushing. CI runs the same commands:
+The `Makefile` wraps every task. `make` alone lists them by section:
 
-```console
-$ cargo fmt --all --check
-$ cargo clippy --workspace --all-targets --all-features -- -D warnings
-$ cargo test --workspace
-$ RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps
-$ cargo deny check
-```
+| Section | Targets |
+|---------|---------|
+| Build | `build`, `release`, `install`, `run ARGS="..."` |
+| Test | `test`, `unit`, `props`, `e2e`, `coverage`, `coverage-html` |
+| Quality | `fmt`, `fmt-check`, `lint`, `deny`, `msrv`, `check`, `ci` |
+| Documentation | `docs`, `docs-serve`, `api-docs` |
+| Cleanup | `clean` |
+
+Before pushing, run `make check`. `make ci` runs everything CI runs:
+formatting, clippy, all tests, rustdoc, cargo-deny, the MSRV build, the
+coverage gate and the book.
+
+`make docs` creates a virtualenv in `.venv` on first use and reinstalls only
+when `docs/requirements.txt` changes.
 
 ## Testing
 
@@ -60,8 +68,8 @@ parse as a clear-screen intent.
 
 ```console
 $ cargo install cargo-llvm-cov
-$ cargo llvm-cov --workspace --summary-only
-$ cargo llvm-cov --workspace --html --open
+$ make coverage
+$ make coverage-html
 ```
 
 The workspace is at about 96% line coverage. CI fails below 90%.
@@ -101,10 +109,8 @@ monthly updates for the book's Python requirements.
 ## Building this book
 
 ```console
-$ python3 -m venv .venv
-$ .venv/bin/pip install -r docs/requirements.txt
-$ .venv/bin/sphinx-build -W -b html docs docs/_build/html
-$ xdg-open docs/_build/html/index.html
+$ make docs
+$ make docs-serve
 ```
 
 ## Releases

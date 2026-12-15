@@ -35,20 +35,21 @@ each component in depth, how the code maps to the paper, and a learning path
 with theory, Rust patterns and exercises.
 
 ```sh
-python3 -m venv .venv && .venv/bin/pip install -r docs/requirements.txt
-.venv/bin/sphinx-build -W -b html docs docs/_build/html
+make docs         # or: make docs-serve
 ```
 
-API reference: `cargo doc --workspace --no-deps --open`.
+API reference: `make api-docs`.
 
 ## Development
 
 ```sh
-cargo fmt --all --check
-cargo clippy --workspace --all-targets --all-features -- -D warnings
-cargo test --workspace            # unit, property, e2e, CLI and docs tests
-cargo llvm-cov --workspace        # coverage (CI requires >= 90% lines)
-cargo deny check
+make              # list all targets
+make check        # fmt-check, lint, all tests
+make e2e          # cross-crate, CLI and docs-example tests
+make props        # property-based tests
+make coverage     # fails under 90% lines, like CI
+make docs         # build the Sphinx book (creates .venv on first run)
+make ci           # everything CI runs
 ```
 
 ## License
