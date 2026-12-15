@@ -1,4 +1,4 @@
-sphinx>=8,<9
+sphinx>=9.2.0,<10
 sphinx-book-theme>=1.1,<2
 myst-parser>=4,<5
 sphinxcontrib-mermaid>=1,<2
