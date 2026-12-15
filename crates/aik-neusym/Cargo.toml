@@ -1,0 +1,19 @@
+[package]
+name = "aik-neusym"
+description = "Neurosymbolic reasoning engine: predicates, knowledge graph, embeddings, linear resources"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+aik-hal.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+
+[lints]
+workspace = true

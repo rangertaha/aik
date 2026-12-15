@@ -1,0 +1,17 @@
+[package]
+name = "aik-sched"
+description = "ML-aware batch scheduler with budget-based throttling"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+
+[dev-dependencies]
+proptest.workspace = true
+
+[lints]
+workspace = true
