@@ -5,7 +5,7 @@ use std::process::ExitCode;
 use std::time::{Duration, Instant};
 
 use aik_hal::{ComputeBackend, CpuBackend, Framebuffer};
-use aik_mem::MemoryPool;
+use aik_mem::{MemoryPool, PoolError};
 use aik_neusym::graph::KnowledgeGraph;
 use aik_neusym::intent::Intent;
 use aik_neusym::linear::ResourceManager;
@@ -192,7 +192,11 @@ fn pipeline(tasks: usize, size: usize) -> Result<()> {
     use std::rc::Rc;
 
     let backend = CpuBackend::with_available_parallelism();
-    let pool = MemoryPool::new(size * size * 4, 4)?;
+    let block_size = size
+        .checked_mul(size)
+        .and_then(|n| n.checked_mul(4))
+        .ok_or(PoolError::InvalidConfig)?;
+    let pool = MemoryPool::new(block_size, 4)?;
     let resources = ResourceManager::new(8);
     let graph = Rc::new(RefCell::new(KnowledgeGraph::new()));
     let errors = Rc::new(RefCell::new(Vec::<String>::new()));
