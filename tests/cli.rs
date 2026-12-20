@@ -228,4 +228,10 @@ fn pipeline_invalid_config_fails() {
         .assert()
         .code(1)
         .stderr(contains("block size and block count must be non-zero"));
+    // Regression: size * size * 4 overflowed and panicked.
+    aik()
+        .args(["pipeline", "--size", "4294967296"])
+        .assert()
+        .code(1)
+        .stderr(contains("block size and block count must be non-zero"));
 }
