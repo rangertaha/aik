@@ -101,7 +101,11 @@ impl Intent {
                 color: color.unwrap_or(Color::BLACK),
             }),
             Kind::Draw => {
-                let mut nums = tokens.iter().filter_map(|t| t.parse::<usize>().ok());
+                // Keep '-' and '.' inside number tokens so "-5" and "1.5"
+                // are rejected whole instead of read as 5, or as 1 and 5.
+                let mut nums = lower
+                    .split(|c: char| !(c.is_alphanumeric() || c == '-' || c == '.'))
+                    .filter_map(|t| t.trim_end_matches('.').parse::<usize>().ok());
                 let (Some(x), Some(y)) = (nums.next(), nums.next()) else {
                     return Err(IntentError::MissingCoordinates);
                 };
@@ -196,6 +200,27 @@ mod tests {
             Intent::parse("make coffee"),
             Err(IntentError::Unrecognized(_))
         ));
+    }
+
+    #[test]
+    fn ignores_numbers_that_are_not_unsigned_integers() {
+        // Regression: "-5" was read as 5 and "1.5" as the two numbers 1 and 5.
+        assert_eq!(
+            Intent::parse("draw a red pixel at (-5, 3)"),
+            Err(IntentError::MissingCoordinates)
+        );
+        assert_eq!(
+            Intent::parse("draw a pixel at (1.5, 2)"),
+            Err(IntentError::MissingCoordinates)
+        );
+        assert_eq!(
+            Intent::parse("draw a pixel at 7, 8."),
+            Ok(Intent::DrawPixel {
+                x: 7,
+                y: 8,
+                color: Color::WHITE
+            })
+        );
     }
 
     #[test]

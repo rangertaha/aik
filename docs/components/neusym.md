@@ -214,7 +214,7 @@ mediator that interprets high-level intents and optimises hardware operations
 
 3. **Symbolic extraction.** Exact token rules pull out arguments: the first
    recognised colour name, and for draws the first two unsigned integers as
-   `(x, y)`.
+   `(x, y)`. A signed or fractional number such as `-5` or `1.5` is not one.
 
 | Input | Result |
 |-------|--------|
@@ -222,6 +222,7 @@ mediator that interprets high-level intents and optimises hardware operations
 | `plot point 3 4` | `DrawPixel { x: 3, y: 4, color: WHITE }` |
 | `wipe the screen blue` | `Clear { color: BLUE }` |
 | `draw a pixel` | `MissingCoordinates` |
+| `draw a pixel at (-5, 3)` | `MissingCoordinates` |
 | `make me a sandwich` | `Unrecognized` |
 
 `Intent::execute(&mut Framebuffer)` lowers the intent to HAL calls, and
