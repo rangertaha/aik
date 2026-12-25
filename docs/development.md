@@ -20,7 +20,7 @@ aik/
 ├── docs/                 this book (Sphinx + MyST)
 ├── deny.toml             cargo-deny policy
 ├── rust-toolchain.toml   pinned stable toolchain
-└── .github/              CI and Dependabot
+└── .github/              CI
 ```
 
 ## Make targets
@@ -89,8 +89,8 @@ build once it is no longer needed.
 
 ## Continuous integration
 
-`.github/workflows/ci.yml` runs on every push to `main` and every pull
-request:
+`.github/workflows/ci.yml` is started by hand, with
+`gh workflow run ci.yml --ref <branch>`:
 
 | Job | What |
 |-----|------|
@@ -102,9 +102,6 @@ request:
 | coverage | `cargo llvm-cov`, fails under 90% lines, uploads `lcov.info` |
 | book | this Sphinx book with `-W`, uploaded as an artifact |
 | deny | advisories, licences, bans, sources |
-
-Dependabot opens weekly grouped updates for Cargo and GitHub Actions, and
-monthly updates for the book's Python requirements.
 
 ## Building this book
 
